@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-cinzel: "Cinzel", serif;
+  --font-persian: "Vazirmatn", sans-serif;
+}
+
+/* Custom Gold Shimmer and Glowing Animations */
+@keyframes gold-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4), 0 0 20px rgba(255, 215, 0, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 25px rgba(255, 215, 0, 0.85), 0 0 45px rgba(255, 215, 0, 0.5), 0 0 10px rgba(255, 255, 255, 0.9);
+  }
+}
+
+@keyframes blinking-led {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 12px currentColor;
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.85);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes scroll-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-gold-shimmer {
+  background-size: 200% auto;
+  animation: gold-shimmer 4s ease infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 3s ease-in-out infinite;
+}
+
+.animate-led-blink {
+  animation: blinking-led 0.8s ease-in-out infinite;
+}
+
+.animate-ticker {
+  animation: scroll-ticker 40s linear infinite;
+}
+
+/* Glassmorphism custom rules */
+.glass-panel {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Highlight Spotlight for Onboarding Tour */
+.spotlight-active {
+  position: relative;
+  z-index: 50;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.85);
+}
+
+/* Webkit scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 40, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 160, 40, 0.6);
+}
+
+/* Custom active golden ripple classes */
+.golden-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.golden-ripple::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 215, 0, 0.3);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1);
+  transition: transform 0.5s, opacity 1s;
+}
+
+.golden-ripple:active::after {
+  transform: scale(0);
+  opacity: 0.5;
+  transition: 0s;
+}

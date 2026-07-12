@@ -1,0 +1,6 @@
+{
+  "name": "TAHLILTRADE",
+  "description": "The ultimate production-grade cryptocurrency, gold, and financial market strategic analyzer powered by AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
